@@ -3550,6 +3550,16 @@ window.addEventListener('load', function() {
     var exprDisplay = document.getElementById('calcExpr'), resDisplay = document.getElementById('calcResult');
     let calcMemory = 0; // Memoria de la calculadora
     let calcHistory = []; // Historial de operaciones
+    (function () {
+        var hb = document.getElementById('calcHistoryToggle');
+        var hp = document.getElementById('calcHistory');
+        if (!hb || !hp) return;
+        hb.addEventListener('click', function () {
+            var c = hp.classList.toggle('collapsed');
+            hb.setAttribute('aria-expanded', c ? 'false' : 'true');
+            if (!c) hp.scrollIntoView({ block: 'nearest' });
+        });
+    })();
     let angleMode = 'DEG'; // Modo angular: 'DEG', 'RAD' o 'GRA'
     let lastAns = null;    // Último resultado numérico válido
     let calcTokens = [];   // Expresión como array de tokens {show, js, kind}

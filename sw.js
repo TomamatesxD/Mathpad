@@ -4,7 +4,7 @@
 
 
 // Versión de caché v57: íconos válidos
-const CACHE_NAME = 'mathpad-v65'; // Versión de caché v65: calculadora con parte fija, SHIFT visible y rótulos legibles
+const CACHE_NAME = 'mathpad-v66'; // Versión de caché v66: calculadora con historial plegable y SHIFT junto al teclado
 const CORE_URLS = [
   './',
   './index.html',

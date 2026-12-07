@@ -525,6 +525,8 @@
         .calc-controls {
             padding: 8px 14px;
             display: flex;
+            align-items: center;
+            gap: 10px;
             justify-content: flex-end;
             border-bottom: 1px solid var(--border-color);
         }
@@ -672,6 +674,7 @@
             gap: 4px;
             padding: 6px 8px 0 8px;
         }
+        .calc-controls .calc-shift-btn { margin-right: auto; }
         .calc-shift-btn {
             background: #d9a821;
             color: #1a1a1a;
@@ -755,6 +758,8 @@
             .calc-expr { min-height: 14px; }
             .calc-shift-row { padding-top: 3px; }
             .calc-controls { padding-top: 2px; padding-bottom: 2px; }
+            .calc-header { padding: 5px 12px; }
+            .calc-sci-keys, .calc-num-keys { padding-top: 3px; padding-bottom: 3px; }
             .calc-sci-keys button { padding: 3px 2px; }
             .calc-num-keys button { padding: 5px 2px; }
             .calc-history { min-height: 40px; max-height: 70px; padding-top: 4px; padding-bottom: 4px; }
@@ -778,7 +783,13 @@
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
         }
+        .calc-history.collapsed { min-height: 0; max-height: none; overflow: visible; }
+        .calc-history.collapsed .calc-history-list { display: none; }
+        .calc-history.collapsed .calc-history-header { margin-bottom: 0; }
+        .calc-history-header::after { content: ' \25BE'; }
+        .calc-history.collapsed .calc-history-header::after { content: ' \25B8'; }
         .calc-history-header {
+            background: none; border: 0; width: 100%; text-align: left; cursor: pointer; padding: 4px 0;
             font-size: 11px;
             color: #888;
             text-transform: uppercase;
@@ -1874,11 +1885,9 @@
                 <div class="calc-expr" id="calcExpr" tabindex="0" role="textbox" aria-label="Expresión de la calculadora"></div>
                 <div class="calc-result" id="calcResult" draggable="true" role="status" aria-live="polite" aria-atomic="true">0</div>
             </div>
-        <div class="calc-shift-row">
-            <button type="button" id="btnShift" class="calc-shift-btn" aria-pressed="false" aria-label="Activar segunda funcion">SHIFT</button>
-        </div>
             </div>
         <div class="calc-controls">
+            <button type="button" id="btnShift" class="calc-shift-btn" aria-pressed="false" aria-label="Activar segunda funcion">SHIFT</button>
             <label>
                 <input type="checkbox" id="toggleSci"> Científica
             </label>
@@ -1929,8 +1938,8 @@
             <button type="button" id="calcCaretRight" aria-label="Mover cursor a la derecha">►</button>
         </div>
         <!-- Historial de operaciones -->
-        <div class="calc-history" id="calcHistory">
-            <div class="calc-history-header">Historial</div>
+        <div class="calc-history collapsed" id="calcHistory">
+            <button type="button" class="calc-history-header" id="calcHistoryToggle" aria-expanded="false" aria-controls="calcHistoryList">Historial</button>
             <div class="calc-history-list" id="calcHistoryList"></div>
         </div>
         </div>
