@@ -3783,6 +3783,8 @@ window.addEventListener('load', function() {
         shiftActive = !!on;
         var badge = document.getElementById('calcShiftBadge');
         if (badge) badge.classList.toggle('on', shiftActive);
+        var calcPanelEl = document.getElementById('calcPanel');
+        if (calcPanelEl) calcPanelEl.classList.toggle('shift-on', shiftActive);
         var btn = document.getElementById('btnShift');
         if (btn) {
             btn.setAttribute('aria-pressed', shiftActive ? 'true' : 'false');

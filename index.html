@@ -685,9 +685,22 @@
             -webkit-user-select: none;
             user-select: none;
         }
-        .calc-shift-btn.active {
-            background: #f5c518;
-            box-shadow: 0 0 6px rgba(245,197,24,0.8);
+        .calc-shift-btn.active,
+        .calc-shift-btn[aria-pressed="true"] {
+            background: #ffe14d;
+            color: #000;
+            border-bottom-color: #b8860b;
+            box-shadow: 0 0 0 2px #fff, 0 0 10px 2px rgba(255,225,77,0.9);
+        }
+        .calc-shift-btn.active::after,
+        .calc-shift-btn[aria-pressed="true"]::after { content: ' \25CF'; }
+        .calc-top {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            background: inherit;
+            padding-bottom: 4px;
+            box-shadow: 0 4px 6px -4px rgba(0,0,0,0.6);
         }
         .calc-shift-badge {
             font-weight: 700;
@@ -711,12 +724,40 @@
         .calc-num-keys button[data-shift-label]::before {
             content: attr(data-shift-label);
             position: absolute;
-            top: 1px;
-            left: 4px;
-            font-size: 8px;
+            top: 2px;
+            left: 5px;
+            font-size: 10px;
             font-weight: 700;
-            color: #eab308;
+            line-height: 1.1;
+            color: #ffd54a;
+            text-shadow: 0 0 2px #000, 0 1px 1px #000;
             pointer-events: none;
+        }
+        /* El texto principal de la tecla va abajo para no pisar el rótulo amarillo de arriba */
+        .calc-sci-keys button[data-shift-label],
+        .calc-num-keys button[data-shift-label] {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .calc-sci-keys button { min-height: 30px; }
+        .calc-num-keys button { min-height: 36px; }
+        /* Con SHIFT activado, los rótulos amarillos se resaltan: son las funciones que se van a usar */
+        .calculator-panel.shift-on [data-shift-label]::before {
+            color: #1a1a1a;
+            background: #ffe14d;
+            border-radius: 3px;
+            padding: 0 3px;
+            text-shadow: none;
+        }
+        @media (max-height: 760px) {
+            .calc-display { min-height: 0; padding: 4px 10px; margin: 4px 10px; }
+            .calc-expr { min-height: 14px; }
+            .calc-shift-row { padding-top: 3px; }
+            .calc-controls { padding-top: 2px; padding-bottom: 2px; }
+            .calc-sci-keys button { padding: 3px 2px; }
+            .calc-num-keys button { padding: 5px 2px; }
+            .calc-history { min-height: 40px; max-height: 70px; padding-top: 4px; padding-bottom: 4px; }
         }
 
         /* Tecla igual azul estilo calculadora científica */
@@ -1813,6 +1854,8 @@
 
         <!-- CALCULADORA (oculta por defecto) -->
         <div class="calculator-panel hidden" id="calcPanel">
+            <!-- Parte fija: título, pantalla y SHIFT siempre visibles aunque se desplace el teclado -->
+            <div class="calc-top">
             <!-- Cabecera calculadora -->
             <div class="calc-header">
                 <span>MathPad Científica</span>
@@ -1834,6 +1877,7 @@
         <div class="calc-shift-row">
             <button type="button" id="btnShift" class="calc-shift-btn" aria-pressed="false" aria-label="Activar segunda funcion">SHIFT</button>
         </div>
+            </div>
         <div class="calc-controls">
             <label>
                 <input type="checkbox" id="toggleSci"> Científica

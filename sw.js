@@ -4,7 +4,7 @@
 
 
 // Versión de caché v57: íconos válidos
-const CACHE_NAME = 'mathpad-v64'; // Versión de caché v64: tabla de valores compacta y service worker reparado
+const CACHE_NAME = 'mathpad-v65'; // Versión de caché v65: calculadora con parte fija, SHIFT visible y rótulos legibles
 const CORE_URLS = [
   './',
   './index.html',
